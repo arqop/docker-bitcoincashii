@@ -6,7 +6,7 @@ LABEL org.opencontainers.image.title="Bitcoin Cash II Core"
 LABEL org.opencontainers.image.description="Bitcoin Cash II daemon built from official upstream v27.0.2"
 LABEL org.opencontainers.image.source="https://github.com/arqop/docker-bitcoincashii"
 LABEL org.opencontainers.image.documentation="https://github.com/BitcoincashII/bitcoincashII-core"
-RUN apt-get update && apt-get install -y --no-install-recommends automake bsdmainutils build-essential ca-certificates cmake curl git libboost-dev libevent-dev libsqlite3-dev libtool pkg-config python3 bison patch && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends automake autoconf autotools-dev bsdmainutils build-essential ca-certificates cmake curl git libboost-dev libevent-dev libsqlite3-dev libtool pkg-config python3 bison patch && rm -rf /var/lib/apt/lists/*
 WORKDIR /usr/src/bitcoincashII-core
 RUN git clone --no-checkout https://github.com/BitcoincashII/bitcoincashII-core.git . \
  && git checkout --detach "${UPSTREAM_COMMIT}" \
