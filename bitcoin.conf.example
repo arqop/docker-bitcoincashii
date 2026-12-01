@@ -1,0 +1,11 @@
+# Mainnet node settings. Copy to bitcoin.conf and adjust for your deployment.
+server=1
+daemon=0
+listen=1
+txindex=1
+port=8339
+maxconnections=64
+
+# RPC is available only inside this container. The CLI healthcheck uses the
+# cookie file; no static RPC password is needed for this single-container example.
+rpcbind=127.0.0.1

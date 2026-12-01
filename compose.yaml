@@ -1,0 +1,19 @@
+name: bitcoincashii
+
+services:
+  bitcoincashii:
+    image: ghcr.io/arqop/bitcoincashii:v27.0.2
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    ports:
+      - "8339:8339"
+    volumes:
+      - ./data:/var/lib/bitcoincashii/.bitcoincashII
+      - ./bitcoin.conf:/var/lib/bitcoincashii/.bitcoincashII/bitcoincashII.conf:ro
+    healthcheck:
+      test: ["CMD", "bitcoincashII-cli", "getblockchaininfo"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 2m

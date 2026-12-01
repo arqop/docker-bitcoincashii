@@ -20,7 +20,7 @@ RUN git clone --no-checkout https://github.com/BitcoincashII/bitcoincashII-core.
 RUN groupadd --system --gid 10001 bitcoincashii && useradd --system --uid 10001 --gid bitcoincashii --home-dir /var/lib/bitcoincashii --create-home --shell /usr/sbin/nologin bitcoincashii
 ENV HOME=/var/lib/bitcoincashii
 WORKDIR /var/lib/bitcoincashii
-VOLUME ["/var/lib/bitcoincashii"]
+VOLUME ["/var/lib/bitcoincashii/.bitcoincashII"]
 EXPOSE 8339 8338
 USER bitcoincashii
 ENTRYPOINT ["bitcoincashIId"]

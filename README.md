@@ -28,3 +28,19 @@ configuration to be supplied by the host's Compose setup. P2P ports 8339
 
 This repo defines the image build and publish workflow only. It does not change
 an existing node's data, perform a reindex/resync, or manage deployment Compose.
+
+## Compose example
+
+Copy `bitcoin.conf.example` to `bitcoin.conf`, create `data/`, and make the
+data directory writable by the image's fixed UID (10001) before starting:
+
+```sh
+cp bitcoin.conf.example bitcoin.conf
+mkdir -p data
+sudo chown 10001:10001 data
+docker compose up -d
+```
+
+The sample Compose file publishes only mainnet P2P. RPC stays bound to loopback
+inside the container; the healthcheck uses the local cookie-authenticated CLI.
+No custom startup script or generated RPC credentials are required.
