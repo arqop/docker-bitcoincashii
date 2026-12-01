@@ -14,14 +14,14 @@ during the image build.
 
 The release contains bitcoincashIId, bitcoincashII-cli,
 bitcoincashII-wallet, bitcoincashII-tx, and bitcoincashII-util.
-The image runs as UID/GID 10001 and uses the upstream daemon directly; it has
+The image runs as UID/GID 10001 with home /home/bitcoincashii and uses the upstream daemon directly; it has
 no custom startup script. Runtime configuration is supplied as the daemon's
 normal bitcoincashII.conf file.
 
 ## Compose example
 
 Copy bitcoin.conf.example to bitcoin.conf, create data/, and make the
-data directory writable by the image's fixed UID (10001) before starting:
+data directory writable by the image user (UID/GID 10001) before starting:
 
 ```sh
 cp bitcoin.conf.example bitcoin.conf

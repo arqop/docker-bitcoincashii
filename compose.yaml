@@ -9,8 +9,8 @@ services:
     ports:
       - "8339:8339"
     volumes:
-      - ./data:/var/lib/bitcoincashii/.bitcoincashII
-      - ./bitcoin.conf:/var/lib/bitcoincashii/.bitcoincashII/bitcoincashII.conf:ro
+      - ./data:/home/bitcoincashii/.bitcoincashII
+      - ./bitcoin.conf:/home/bitcoincashii/.bitcoincashII/bitcoincashII.conf:ro
     healthcheck:
       test: ["CMD", "bitcoincashII-cli", "getblockchaininfo"]
       interval: 30s
