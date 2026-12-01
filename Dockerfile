@@ -14,7 +14,9 @@ RUN set -eux; \
     echo "${UPSTREAM_ARCHIVE_SHA256}  /tmp/${archive}" | sha256sum -c -; \
     tar -xzf "/tmp/${archive}" --strip-components=2 -C /usr/local/bin; \
     chmod 0755 /usr/local/bin/bitcoincashII*
-RUN groupadd --system --gid 10001 bitcoincashii && useradd --system --uid 10001 --gid bitcoincashii --home-dir /var/lib/bitcoincashii --create-home --shell /usr/sbin/nologin bitcoincashii
+RUN groupadd --system --gid 10001 bitcoincashii && useradd --system --uid 10001 --gid bitcoincashii --home-dir /var/lib/bitcoincashii --create-home --shell /usr/sbin/nologin bitcoincashii \
+ && mkdir -p /var/lib/bitcoincashii/.bitcoincashII \
+ && chown -R bitcoincashii:bitcoincashii /var/lib/bitcoincashii
 ENV HOME=/var/lib/bitcoincashii
 WORKDIR /var/lib/bitcoincashii
 VOLUME ["/var/lib/bitcoincashii/.bitcoincashII"]

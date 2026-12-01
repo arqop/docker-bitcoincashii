@@ -26,7 +26,8 @@ data directory writable by the image's fixed UID (10001) before starting:
 ```sh
 cp bitcoin.conf.example bitcoin.conf
 mkdir -p data
-sudo chown 10001:10001 data
+sudo chown -R 10001:10001 data
+chmod 644 bitcoin.conf
 docker compose up -d
 ```
 
