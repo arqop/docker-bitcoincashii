@@ -1,37 +1,26 @@
 # Bitcoin Cash II Core image
 
-This repository independently builds a container image from the official
-[Bitcoin Cash II Core upstream](https://github.com/BitcoincashII/bitcoincashII-core).
-The first image release is based on upstream **v27.0.2**, commit
-`a1668c6ab9626156d9b4d3e38e92363f354e8e5a`.
+This repository packages the official Bitcoin Cash II Core Linux release in a
+small runtime image. It does not compile or modify the daemon. The initial
+image uses the upstream v27.0.2 x86_64 release archive and verifies its
+SHA-256 digest
+(d41465503f0322b2ab93e6f74621d08365d52f41136811c8cf39aeeb4866259f)
+during the image build.
 
-The source fork is maintained separately as `arqop/bitcoincashII-core`; this
-build repository does not copy or depend on another personal fork. Image tags
-will be published as `ghcr.io/arqop/bitcoincashii:<version>` when the matching
-`v<version>` tag is pushed here.
+- Upstream project: https://github.com/BitcoincashII/bitcoincashII-core
+- Release archive: bitcoincashII-27.0.2-linux64.tar.gz
+- Source fork: https://github.com/arqop/bitcoincashII-core
+- Image: ghcr.io/arqop/bitcoincashii:v27.0.2
 
-## Build locally
-
-From this directory, on an x86_64 Linux host with Docker BuildKit:
-
-```sh
-docker build --build-arg UPSTREAM_COMMIT=a1668c6ab9626156d9b4d3e38e92363f354e8e5a \
-  -t bitcoincashii:v27.0.2 .
-```
-
-The Dockerfile builds the legacy wallet against Berkeley DB 4.8, following the
-upstream v27.0.2 Unix build guide, to retain compatibility with existing legacy
-wallets. It runs as an unprivileged user, stores data at
-`/var/lib/bitcoincashii`, and expects persistent storage and deployment
-configuration to be supplied by the host's Compose setup. P2P ports 8339
-(mainnet) and 8338 (testnet) are exposed; RPC is not published by the image.
-
-This repo defines the image build and publish workflow only. It does not change
-an existing node's data, perform a reindex/resync, or manage deployment Compose.
+The release contains bitcoincashIId, bitcoincashII-cli,
+bitcoincashII-wallet, bitcoincashII-tx, and bitcoincashII-util.
+The image runs as UID/GID 10001 and uses the upstream daemon directly; it has
+no custom startup script. Runtime configuration is supplied as the daemon's
+normal bitcoincashII.conf file.
 
 ## Compose example
 
-Copy `bitcoin.conf.example` to `bitcoin.conf`, create `data/`, and make the
+Copy bitcoin.conf.example to bitcoin.conf, create data/, and make the
 data directory writable by the image's fixed UID (10001) before starting:
 
 ```sh
@@ -43,4 +32,17 @@ docker compose up -d
 
 The sample Compose file publishes only mainnet P2P. RPC stays bound to loopback
 inside the container; the healthcheck uses the local cookie-authenticated CLI.
-No custom startup script or generated RPC credentials are required.
+No static RPC password or generated configuration is needed.
+
+## Build locally
+
+On an x86_64 Linux host with Docker BuildKit:
+
+```sh
+docker build \
+  --build-arg UPSTREAM_VERSION=27.0.2 \
+  --build-arg UPSTREAM_ARCHIVE_SHA256=d41465503f0322b2ab93e6f74621d08365d52f41136811c8cf39aeeb4866259f \
+  -t bitcoincashii:v27.0.2 .
+```
+
+Pushing a matching v<version> tag to this repo publishes the image to GHCR.

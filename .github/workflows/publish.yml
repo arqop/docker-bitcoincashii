@@ -32,4 +32,5 @@ jobs:
           platforms: linux/amd64
           tags: ghcr.io/arqop/bitcoincashii:${{ github.ref_name }}
           build-args: |
-            UPSTREAM_COMMIT=a1668c6ab9626156d9b4d3e38e92363f354e8e5a
+            UPSTREAM_VERSION=27.0.2
+            UPSTREAM_ARCHIVE_SHA256=d41465503f0322b2ab93e6f74621d08365d52f41136811c8cf39aeeb4866259f
