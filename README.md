@@ -31,8 +31,9 @@ chmod 644 bitcoin.conf
 docker compose up -d
 ```
 
-The sample Compose file publishes only mainnet P2P. RPC stays bound to loopback
-inside the container; the healthcheck uses the local cookie-authenticated CLI.
+The sample Compose file publishes only mainnet P2P. The config explicitly binds
+IPv4 because the daemon's default IPv6 listener is v6-only in this image; RPC
+stays bound to loopback inside the container; the healthcheck uses the local cookie-authenticated CLI.
 No static RPC password or generated configuration is needed.
 
 ## Build locally

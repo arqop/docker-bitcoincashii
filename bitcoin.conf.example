@@ -4,6 +4,7 @@ daemon=0
 listen=1
 txindex=1
 port=8339
+bind=0.0.0.0
 maxconnections=64
 
 # RPC is available only inside this container. The CLI healthcheck uses the

@@ -4,6 +4,7 @@ services:
   bitcoincashii:
     image: ghcr.io/arqop/bitcoincashii:v27.0.2
     platform: linux/amd64
+    user: "10001:10001"
     restart: unless-stopped
     stop_grace_period: 2m
     ports:
