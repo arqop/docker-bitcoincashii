@@ -9,3 +9,10 @@ maxconnections=64
 # RPC is available only inside this container. The CLI healthcheck uses the
 # cookie file; no static RPC password is needed for this single-container example.
 rpcbind=127.0.0.1
+
+# Bootstrap peers used by the current Elias Bitcoin Cash II node.
+addnode=144.202.73.66:8339
+addnode=108.61.190.83:8339
+addnode=64.176.215.202:8339
+addnode=45.32.138.29:8339
+addnode=139.180.132.24:8339

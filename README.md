@@ -46,3 +46,7 @@ docker build \
 ```
 
 Pushing a matching v<version> tag to this repo publishes the image to GHCR.
+
+The sample config includes the bootstrap peers currently configured on Elias.
+Remove or update those addnode entries if the upstream network's peer set
+changes.
