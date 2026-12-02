@@ -12,8 +12,9 @@ services:
     volumes:
       - ./data:/home/bitcoincashii/.bitcoincashII
       - ./bitcoin.conf:/home/bitcoincashii/.bitcoincashII/bitcoincashII.conf:ro
+      - ./rpc-cookie:/run/bitcoincashii-rpc
     healthcheck:
-      test: ["CMD", "bitcoincashII-cli", "getblockchaininfo"]
+      test: ["CMD", "bitcoincashII-cli", "-rpccookiefile=/run/bitcoincashii-rpc/.cookie", "getblockchaininfo"]
       interval: 30s
       timeout: 10s
       retries: 5

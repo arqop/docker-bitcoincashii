@@ -7,9 +7,9 @@ port=8339
 bind=0.0.0.0
 maxconnections=64
 
-# RPC is available only inside this container. The CLI healthcheck uses the
-# cookie file; no static RPC password is needed for this single-container example.
+# Local RPC cookie auth only. This path is mounted from ./rpc-cookie.
 rpcbind=127.0.0.1
+rpccookiefile=/run/bitcoincashii-rpc/.cookie
 
 # Bootstrap peers used by the current Elias Bitcoin Cash II node.
 addnode=144.202.73.66:8339

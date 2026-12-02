@@ -20,20 +20,20 @@ normal bitcoincashII.conf file.
 
 ## Compose example
 
-Copy bitcoin.conf.example to bitcoin.conf, create data/, and make the
-data directory writable by the image user (UID/GID 10001) before starting:
+Copy bitcoin.conf.example to bitcoin.conf, create data/ and rpc-cookie/, and make both
+directories writable by the image user (UID/GID 10001) before starting:
 
 ```sh
 cp bitcoin.conf.example bitcoin.conf
-mkdir -p data
-sudo chown -R 10001:10001 data
+mkdir -p data rpc-cookie
+sudo chown -R 10001:10001 data rpc-cookie
 chmod 644 bitcoin.conf
 docker compose up -d
 ```
 
 The sample Compose file publishes only mainnet P2P. The config explicitly binds
 IPv4 because the daemon's default IPv6 listener is v6-only in this image; RPC
-stays bound to loopback inside the container; the healthcheck uses the local cookie-authenticated CLI.
+stays bound to loopback inside the container; the healthcheck uses the cookie mounted at /run/bitcoincashii-rpc. The RPC cookie directory must remain private; mount it read-only into any RPC client container.
 No static RPC password or generated configuration is needed.
 
 ## Build locally
