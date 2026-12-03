@@ -4,7 +4,7 @@ services:
   bitcoincashii:
     networks:
       - bitcoincashii_rpc_backend
-    image: ghcr.io/arqop/bitcoincashii:v27.0.2
+    image: ghcr.io/arqop/bitcoincashii:v27.0.2-arqop1
     platform: linux/amd64
     user: "10001:10001"
     restart: unless-stopped
