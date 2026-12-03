@@ -1,5 +1,7 @@
 # Bitcoin Cash II Core image
 
+[![Image build](https://github.com/arqop/docker-bitcoincashii/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-bitcoincashii/actions/workflows/publish.yml)
+
 This repository packages the official Bitcoin Cash II Core Linux release in a
 small runtime image. It does not compile or modify the daemon. The initial
 image uses the upstream v27.0.2 x86_64 release archive and verifies its

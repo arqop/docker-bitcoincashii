@@ -9,6 +9,7 @@ maxconnections=64
 
 # Local RPC cookie auth only. This path is mounted from ./rpc-cookie.
 rpcbind=127.0.0.1
+rpcbind=10.240.30.2
 rpccookiefile=/run/bitcoincashii-rpc/.cookie
 
 # Bootstrap peers used by the current Elias Bitcoin Cash II node.
@@ -17,3 +18,5 @@ addnode=108.61.190.83:8339
 addnode=64.176.215.202:8339
 addnode=45.32.138.29:8339
 addnode=139.180.132.24:8339
+rpcallowip=127.0.0.1
+rpcallowip=10.240.30.0/24
